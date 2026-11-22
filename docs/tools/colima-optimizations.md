@@ -20,19 +20,27 @@ This document explains the performance optimizations applied to Colima for optim
 - **Note**: Experimental but stable for most use cases
 
 ### 4. Docker Daemon Optimizations
-- **BuildKit**: Enabled by default for faster builds
+The `docker:` section is written to the VM's `/etc/docker/daemon.json` as it
+stands, so its keys sit directly under `docker:`, not under a nested `config:`
+(which dockerd ignores).
 - **Concurrent Operations**: Increased concurrent downloads/uploads to 10
-- **Ulimits**: Increased file descriptor limits for better performance
-- **Storage Driver**: Using overlay2 for optimal performance
+- **Ulimits**: Containers may open 1,048,576 files; Docker's own default is 1024,
+  which databases and file watchers run into. The entry needs `Name: nofile`
+- **Logs**: `json-file`, rotated at 10 MB, three files kept
+- **Storage**: left to Docker 29's default, the containerd image store
 
 ### 5. Network Optimizations
 - **Host Addresses**: Enabled for better port forwarding
 - **Address Assignment**: VM gets a reachable IP address
 
 ### 6. Resource Allocation
-- **CPU**: 4 cores (adjust based on your system)
-- **Memory**: 8GB (adjust based on your system)
-- **Disk**: 100GB
+- **CPU**: 8 cores
+- **Memory**: 16 GiB
+- **Disk**: 200 GiB (Colima can grow a disk, never shrink it)
+
+Sized for an 18-core, 48 GiB M5 Max: a database, its app servers and browser
+tests in the VM at once, with most of the machine left to macOS. A 2 GiB VM had
+Postgres killed for memory under a parallel end-to-end suite.
 
 ### 7. SSH Agent Forwarding
 - **Setting**: `forwardAgent: true`
@@ -45,21 +53,15 @@ This document explains the performance optimizations applied to Colima for optim
 
 ## Applying Configuration
 
-The optimized configuration is automatically applied when running:
+`install.sh` links `~/.colima/default/colima.yaml` to `configs/colima/colima.yaml`,
+so this repository is the configuration. Colima writes the file back on every
+start, through the link, in its own layout; the file here is kept in that
+layout, so a start changes nothing. A setting changed with `colima start --cpu 6`
+or similar lands in this repository, where `git diff` shows it.
+
+A running VM keeps its settings until it restarts:
 ```bash
-./install.sh
-```
-
-To manually apply:
-```bash
-# Stop Colima if running
-colima stop
-
-# Copy configuration
-cp configs/colima/colima.yaml ~/.colima/default/colima.yaml
-
-# Start with new configuration
-colima start
+colima restart
 ```
 
 ## Verifying Optimizations

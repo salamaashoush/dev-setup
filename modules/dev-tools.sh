@@ -216,8 +216,8 @@ setup_development_tools() {
     if is_macos; then
         configure_docker_cli_plugins
 
-        # colima.yaml is seeded by links.txt. A running VM is left alone: stopping
-        # it would kill every container to re-apply settings it already has.
+        # colima.yaml is linked by links.txt. A running VM is left alone: stopping
+        # it kills every container, so a changed config waits for `colima restart`.
         if command_exists colima && ! colima status &>/dev/null; then
             print_info "Starting Colima..."
             colima start || FAILED_PACKAGES+=("colima start")

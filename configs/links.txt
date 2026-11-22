@@ -29,7 +29,7 @@ link    all    gitignore_global               ~/.gitignore_global
 link    all    gitmessage                     ~/.gitmessage
 link    all    gitui/key_bindings.ron         ~/.config/gitui/key_bindings.ron
 
-seed    macos  colima/colima.yaml             ~/.colima/default/colima.yaml
+link    macos  colima/colima.yaml             ~/.colima/default/colima.yaml
 
 link    linux  rofi/config.rasi               ~/.config/rofi/config.rasi
 link    linux  rofi/scripts                   ~/.config/rofi/scripts
