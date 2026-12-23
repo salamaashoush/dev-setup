@@ -42,7 +42,7 @@ cargo-binstall = "latest"
 
 # Shell and CLI
 starship = "latest"
-bat = "latest"
+bat = { version = "latest", postinstall = "bat cache --build >/dev/null 2>&1 || true" }
 ripgrep = "latest"
 fd = "latest"
 fzf = "latest"
@@ -87,7 +87,12 @@ rtk = "latest"
 
 [settings]
 # mise holds back releases younger than 24h; these tools update the day they ship
-minimum_release_age_excludes = ["claude", "mr-boxington"]
+minimum_release_age_excludes = [
+    "claude",
+    "mr-boxington",
+    "github:salamaashoush/sweeprs",
+    "github:salamaashoush/ferridriver",
+]
 
 [settings.upgrade]
 # A running agent or herdr server executes from its install directory; pruning
