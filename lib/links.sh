@@ -41,7 +41,14 @@ links_for_platform() {
     platform=$(is_macos && echo macos || echo linux)
     while read -r mode os src dest; do
         [[ -z "$mode" || "$mode" == \#* ]] && continue
-        [[ "$os" == all || "$os" == "$platform" ]] || continue
+        case "$os" in
+            all) ;;
+            macos|linux) [[ "$os" == "$platform" ]] || continue ;;
+            omarchy) is_omarchy || continue ;;
+            desktop) is_omarchy && continue ;;
+            linux-desktop) [[ "$platform" == linux ]] && ! is_omarchy || continue ;;
+            *) continue ;;
+        esac
         printf '%s %s %s\n' "$mode" "$src" "${dest/#\~/$HOME}"
     done < "$LINKS_FILE"
 }

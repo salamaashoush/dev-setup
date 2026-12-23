@@ -27,8 +27,15 @@ cd ~/Workspace/dev-setup && ./install.sh
 ```
 
 That works on a stock Mac too: `install.sh` notices the old bash and runs
-`bootstrap.sh` first. On Arch Linux (including CachyOS and EndeavourOS) the same
-command applies.
+`bootstrap.sh` first. On Arch Linux (including Omarchy, CachyOS and
+EndeavourOS) the same command applies.
+
+On **Omarchy**, `install.sh` automatically keeps Omarchy in charge of bash,
+live-themed desktop/terminal configs (Ghostty, Kitty, Herdr, Starship, Zed,
+btop), Hyprland/Quickshell, Docker DNS (`/etc/docker/daemon.json`),
+`ssh-tpm-agent`, and system tuning—while syncing your `mise` toolchains and
+lockfile, CLI configs, shell aliases/functions (via `~/.bashrc`), git config,
+and shared Arch CLI/toolchain packages (`packages/arch.txt`).
 
 `install.sh` asks everything at the start: your Git name and email, an SSH key
 passphrase, whether to install game development tools, whether to set up
@@ -116,8 +123,10 @@ Linux x64; `mise up` moves it forward.
 
 Homebrew and pacman keep what needs system integration or has no macOS arm64
 build in mise: zsh, git, eza, btop, Docker and Colima, a handful of network
-tools, GUI apps and fonts. They are listed in the `Brewfile` and
-`packages/arch.txt`; hardware-specific Arch packages stay in their module.
+tools, GUI apps and fonts. They are listed in the `Brewfile`,
+`packages/arch.txt` (shared across Arch and Omarchy), and
+`packages/arch-desktop.txt` (non-Omarchy Arch desktops); hardware-specific Arch
+packages stay in their module.
 
 Upgrade everything with `topgrade`, or separately with `mise up` and
 `brew upgrade`.
@@ -142,7 +151,8 @@ bootstrap.sh            fresh-machine entry point (bash 3.2 safe)
 install.sh              the installer: flags, step order
 lib/                    shared helpers and the dotfile linker
 Brewfile                macOS packages (brew bundle)
-packages/arch.txt       Arch packages every machine gets
+packages/arch.txt       Arch CLI/toolchain packages (including Omarchy)
+packages/arch-desktop.txt  Arch desktop packages (skipped on Omarchy)
 modules/                one file per install step
 configs/
   links.txt             which dotfile goes where

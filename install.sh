@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Cross-Platform Developer Setup Script
-# Supports macOS and Arch Linux (EndeavourOS, CachyOS)
+# Supports macOS and Arch Linux (Omarchy, EndeavourOS, CachyOS)
 #
 # Usage: ./install.sh [--yes] [--only STEPS] [--skip STEPS] [--doctor] [--help]
 #
@@ -156,6 +156,8 @@ needs_sudo() {
     for entry in "${STEPS[@]}"; do
         name="${entry%%:*}"
         if step_selected "$name" && [[ "$STEPS_WITHOUT_SUDO" != *",$name,"* ]]; then
+            # On Omarchy, terminal only installs user themes and hooks ~/.bashrc
+            is_omarchy && [[ "$name" == "terminal" ]] && continue
             return 0
         fi
     done
@@ -177,6 +179,7 @@ main() {
         print_info "macOS version: $(get_macos_version)"
     elif is_arch_linux; then
         print_info "Arch Linux detected"
+        is_omarchy && print_info "Omarchy detected"
         is_cachyos && print_info "CachyOS detected"
         is_endeavouros && print_info "EndeavourOS detected"
         is_kde_plasma && print_info "KDE Plasma detected"
@@ -221,7 +224,11 @@ main() {
     echo "  - Productivity tools (Slack, Discord, 1Password)"
     echo
     echo "Next steps:"
-    echo "  1. Restart your terminal (or run: exec zsh)"
+    if is_omarchy; then
+        echo "  1. Restart your terminal (or run: exec bash)"
+    else
+        echo "  1. Restart your terminal (or run: exec zsh)"
+    fi
     echo "  2. Sign in to GitHub and add your SSH key: gh auth login && gh ssh-key add ~/.ssh/id_ed25519.pub"
     echo "  3. Sign in to Claude Code: claude"
     echo "  4. Test Docker: docker run hello-world"

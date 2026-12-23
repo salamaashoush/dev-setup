@@ -1,0 +1,9 @@
+# Arch desktop packages for non-Omarchy systems (Omarchy manages its own shell,
+# terminals, compositor, and curated desktop apps). Whitespace separated; # starts a comment.
+
+# Shell, terminals, and X11 helpers (used by KDE Ghostty dropdown)
+zsh ghostty kitty wmctrl xdotool
+
+# Apps
+zed obs-studio
+google-chrome discord slack-desktop-wayland 1password

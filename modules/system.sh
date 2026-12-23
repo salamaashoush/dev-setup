@@ -74,6 +74,11 @@ setup_macos_optimizations() {
 }
 
 setup_arch_linux_optimizations() {
+    if is_omarchy; then
+        print_info "Omarchy detected — skipping Arch system/GPU/audio/pacman tuning (managed by Omarchy)"
+        return 0
+    fi
+
     print_info "Applying Arch Linux optimizations..."
 
     # Performance optimizations — skip on CachyOS (it ships its own tuned settings)

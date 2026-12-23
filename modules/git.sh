@@ -90,6 +90,12 @@ setup_git() {
 }
 
 setup_ssh_agent() {
+    # Omarchy (and machines with ssh-tpm-agent) already manage SSH_AUTH_SOCK
+    if is_omarchy || compgen -G "$HOME/.config/environment.d/*ssh*" >/dev/null 2>&1; then
+        print_info "SSH agent already managed by system (e.g. ssh-tpm-agent); skipping ssh-agent.service"
+        return 0
+    fi
+
     print_info "Configuring SSH agent..."
 
     # Create systemd user service for SSH agent

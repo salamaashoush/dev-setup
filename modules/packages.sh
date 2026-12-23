@@ -3,9 +3,14 @@
 
 BREWFILE="$SCRIPT_DIR/Brewfile"
 ARCH_PACKAGES="$SCRIPT_DIR/packages/arch.txt"
+ARCH_DESKTOP_PACKAGES="$SCRIPT_DIR/packages/arch-desktop.txt"
 
 arch_package_list() {
-    sed -e 's/#.*//' "$ARCH_PACKAGES" | tr -s '[:space:]' '\n' | sed '/^$/d'
+    local files=("$ARCH_PACKAGES")
+    if ! is_omarchy && [[ -f "$ARCH_DESKTOP_PACKAGES" ]]; then
+        files+=("$ARCH_DESKTOP_PACKAGES")
+    fi
+    sed -e 's/#.*//' "${files[@]}" | tr -s '[:space:]' '\n' | sed '/^$/d'
 }
 
 setup_packages() {

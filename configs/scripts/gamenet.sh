@@ -117,7 +117,7 @@ check_port_e2e() {
     local port="$1" pub="$2"
     section "port $port end to end"
 
-    if ss -tuln | grep -qE "[:.]${port}\b"; then
+    if grep -qE "[:.]${port}\b" < <(ss -tuln); then
         ok "something is listening"
     else
         bad "nothing listening - start the game or server first"

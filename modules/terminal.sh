@@ -136,8 +136,32 @@ install_tokyo_night_themes() {
     fi
 }
 
+setup_omarchy_bash() {
+    local bashrc="$HOME/.bashrc"
+    local marker="# dev-setup: omarchy bash integration"
+    # shellcheck disable=SC2016
+    local line='[[ -f "$HOME/.config/shell/omarchy.bash" ]] && source "$HOME/.config/shell/omarchy.bash"'
+
+    if [[ -f "$bashrc" ]] && grep -qF "$marker" "$bashrc"; then
+        print_info "Omarchy bash integration already configured in $bashrc"
+        return 0
+    fi
+
+    [[ -f "$bashrc" ]] && backup_file "$bashrc"
+    printf '\n%s\n%s\n' "$marker" "$line" >> "$bashrc"
+    print_success "Added dev-setup shell hook to $bashrc"
+}
+
 setup_terminal_and_shell() {
     print_header "Terminal & Shell Setup"
+
+    if is_omarchy; then
+        print_info "Omarchy detected — keeping Omarchy's bash, terminal, fonts, and launcher"
+        install_tokyo_night_themes
+        setup_omarchy_bash
+        print_success "Terminal and shell setup complete"
+        return 0
+    fi
 
     # Ghostty drop-down terminal on KDE; the script itself comes from links.txt
     if is_linux && is_kde_plasma; then

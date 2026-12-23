@@ -68,6 +68,12 @@ is_cachyos() {
     pacman -Q cachyos-settings &>/dev/null
 }
 
+is_omarchy() {
+    is_arch_linux || return 1
+    [[ -d /usr/share/omarchy || -f /etc/omarchy.conf ]] && return 0
+    grep -q '^ID=omarchy' /etc/os-release 2>/dev/null
+}
+
 has_nvidia_gpu() {
     is_linux && lspci -nn 2>/dev/null | grep -qiE 'vga|3d controller' && \
         lspci -nn 2>/dev/null | grep -iE 'vga|3d controller' | grep -qi nvidia
@@ -97,7 +103,7 @@ has_sched_ext() {
 }
 
 is_kde_plasma() {
-    is_linux && (command -v plasmashell &> /dev/null || [[ "$XDG_CURRENT_DESKTOP" == "KDE" ]] || [[ "$DESKTOP_SESSION" == "plasma" ]])
+    is_linux && (command -v plasmashell &> /dev/null || [[ "${XDG_CURRENT_DESKTOP:-}" == "KDE" ]] || [[ "${DESKTOP_SESSION:-}" == "plasma" ]])
 }
 
 get_platform() {

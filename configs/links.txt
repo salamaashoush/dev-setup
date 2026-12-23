@@ -1,35 +1,38 @@
-# mode  os     source                         target
+# mode  os             source                         target
 #
 # link: the target becomes a symlink to configs/<source>.
 # seed: copied once if the target is missing, then left to the app.
+# os:   all, macos, linux, omarchy, desktop (macOS + non-Omarchy Linux),
+#       linux-desktop (non-Omarchy Linux only).
 # Read by lib/links.sh; `./install.sh --doctor` reports drift from this list.
 
-link    all    zshrc                          ~/.zshrc
-link    all    aliases.sh                     ~/.config/shell/aliases.sh
-link    all    project-templates.sh           ~/.config/shell/project-templates.sh
-link    all    project-templates              ~/.config/project-templates
-link    all    starship.toml                  ~/.config/starship.toml
+link    desktop        zshrc                          ~/.zshrc
+link    omarchy        omarchy.bash                   ~/.config/shell/omarchy.bash
+link    all            aliases.sh                     ~/.config/shell/aliases.sh
+link    all            project-templates.sh           ~/.config/shell/project-templates.sh
+link    all            project-templates              ~/.config/project-templates
+link    desktop        starship.toml                  ~/.config/starship.toml
 
-link    all    ghostty.conf                   ~/.config/ghostty/config
-link    all    kitty.conf                     ~/.config/kitty/kitty.conf
-link    linux  scripts/ghostty-dropdown.sh    ~/.local/bin/ghostty-dropdown
+link    desktop        ghostty.conf                   ~/.config/ghostty/config
+link    desktop        kitty.conf                     ~/.config/kitty/kitty.conf
+link    linux-desktop  scripts/ghostty-dropdown.sh    ~/.local/bin/ghostty-dropdown
 
-link    all    bat/config                     ~/.config/bat/config
-link    all    ripgreprc                      ~/.config/ripgrep/config
-link    all    lazygit.yml                    ~/.config/lazygit/config.yml
-link    all    topgrade.toml                  ~/.config/topgrade/topgrade.toml
-link    all    tokyonight-storm.yml           ~/.config/vivid/themes/tokyonight-storm.yml
-link    all    herdr/config.toml              ~/.config/herdr/config.toml
-link    all    yazi/yazi.toml                 ~/.config/yazi/yazi.toml
-seed    all    btop.conf                      ~/.config/btop/btop.conf
+link    all            bat/config                     ~/.config/bat/config
+link    all            ripgreprc                      ~/.config/ripgrep/config
+link    all            lazygit.yml                    ~/.config/lazygit/config.yml
+link    all            topgrade.toml                  ~/.config/topgrade/topgrade.toml
+link    all            tokyonight-storm.yml           ~/.config/vivid/themes/tokyonight-storm.yml
+link    desktop        herdr/config.toml              ~/.config/herdr/config.toml
+link    all            yazi/yazi.toml                 ~/.config/yazi/yazi.toml
+seed    all            btop.conf                      ~/.config/btop/btop.conf
 
-seed    all    zed/settings.json              ~/.config/zed/settings.json
+seed    all            zed/settings.json              ~/.config/zed/settings.json
 
-link    all    gitignore_global               ~/.gitignore_global
-link    all    gitmessage                     ~/.gitmessage
-link    all    gitui/key_bindings.ron         ~/.config/gitui/key_bindings.ron
+link    all            gitignore_global               ~/.gitignore_global
+link    all            gitmessage                     ~/.gitmessage
+link    all            gitui/key_bindings.ron         ~/.config/gitui/key_bindings.ron
 
-seed    macos  colima/colima.yaml             ~/.colima/default/colima.yaml
+seed    macos          colima/colima.yaml             ~/.colima/default/colima.yaml
 
-link    linux  rofi/config.rasi               ~/.config/rofi/config.rasi
-link    linux  rofi/scripts                   ~/.config/rofi/scripts
+link    linux-desktop  rofi/config.rasi               ~/.config/rofi/config.rasi
+link    linux-desktop  rofi/scripts                   ~/.config/rofi/scripts
