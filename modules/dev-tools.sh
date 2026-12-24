@@ -43,8 +43,11 @@ setup_docker_linux() {
         print_info "User $USER is already in docker group"
     fi
 
-    # Copy daemon.json configuration (backup existing first)
-    if [[ -f "$CONFIGS_DIR/docker/daemon.json" ]]; then
+    # Copy daemon.json configuration (backup existing first).
+    # Omarchy manages /etc/docker/daemon.json with its own bridge DNS settings.
+    if is_omarchy; then
+        print_info "Omarchy detected — keeping existing /etc/docker/daemon.json"
+    elif [[ -f "$CONFIGS_DIR/docker/daemon.json" ]]; then
         sudo mkdir -p /etc/docker
         if [[ -f /etc/docker/daemon.json ]]; then
             sudo cp /etc/docker/daemon.json "/etc/docker/daemon.json.bak.$(date +%Y%m%d_%H%M%S)"

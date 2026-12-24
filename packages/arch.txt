@@ -1,11 +1,11 @@
-# Arch packages every machine gets, installed by the packages step through paru
-# or yay. Packages that depend on the GPU, CachyOS, KDE or a setup answer stay
-# with their module. Whitespace separated; # starts a comment.
+# Arch packages every Arch machine gets (including Omarchy), installed by the
+# packages step through paru or yay. Desktop-only packages live in
+# packages/arch-desktop.txt (skipped on Omarchy). Hardware-specific packages
+# stay with their module. Whitespace separated; # starts a comment.
 
-# Shell and terminal
-zsh eza btop procs tree procps-ng
-mtr nmap asciinema xan bandwhich noti wmctrl xdotool
-ghostty kitty
+# CLI and network utilities
+eza btop procs tree procps-ng
+mtr nmap asciinema xan bandwhich noti
 git
 
 # Compilers and linkers; mold makes Rust relinks much faster
@@ -16,7 +16,3 @@ docker docker-buildx docker-compose
 
 # Media
 imagemagick ffmpeg
-
-# Apps
-zed obs-studio
-google-chrome discord slack-desktop-wayland 1password

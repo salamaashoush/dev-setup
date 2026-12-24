@@ -10,7 +10,6 @@ verify_installation() {
     # Check essential tools
     local essential_tools=(
         "git:Git version control"
-        "zsh:Zsh shell"
         "nvim:Neovim editor"
         "fzf:Fuzzy finder"
         "rg:Ripgrep search"
@@ -22,6 +21,7 @@ verify_installation() {
         "mise:mise tool manager"
         "herdr:herdr agent multiplexer"
     )
+    is_omarchy || essential_tools=("zsh:Zsh shell" "${essential_tools[@]}")
 
     print_info "Checking essential tools..."
     for tool_entry in "${essential_tools[@]}"; do
@@ -69,10 +69,19 @@ verify_installation() {
     # Check shell config
     echo ""
     print_info "Checking configurations..."
-    [[ -f "$HOME/.zshrc" ]] && print_success "$HOME/.zshrc exists" || { print_error "$HOME/.zshrc missing"; errors=$((errors + 1)); }
+    if is_omarchy; then
+        if [[ -f "$HOME/.bashrc" ]] && grep -qF "# dev-setup: omarchy bash integration" "$HOME/.bashrc"; then
+            print_success "$HOME/.bashrc sources dev-setup omarchy hook"
+        else
+            print_error "$HOME/.bashrc missing dev-setup omarchy hook"
+            errors=$((errors + 1))
+        fi
+    else
+        [[ -f "$HOME/.zshrc" ]] && print_success "$HOME/.zshrc exists" || { print_error "$HOME/.zshrc missing"; errors=$((errors + 1)); }
+        [[ -d "$HOME/.config/ghostty" ]] && print_success "Ghostty config exists" || { print_warning "Ghostty config missing"; warnings=$((warnings + 1)); }
+    fi
     [[ -f "$HOME/.gitconfig" ]] && print_success "$HOME/.gitconfig exists" || { print_error "$HOME/.gitconfig missing"; errors=$((errors + 1)); }
     [[ -f "$HOME/.config/starship.toml" ]] && print_success "starship.toml exists" || { print_warning "starship.toml missing"; warnings=$((warnings + 1)); }
-    [[ -d "$HOME/.config/ghostty" ]] && print_success "Ghostty config exists" || { print_warning "Ghostty config missing"; warnings=$((warnings + 1)); }
 
     # Check SSH key
     echo ""
@@ -146,9 +155,21 @@ run_doctor() {
         print_success "mise config linked and mise doctor is clean"
     fi
 
+    if is_omarchy; then
+        print_info "Shell (Omarchy bash)"
+        if [[ -f "$HOME/.bashrc" ]] && grep -qF "# dev-setup: omarchy bash integration" "$HOME/.bashrc"; then
+            print_success '~/.bashrc sources ~/.config/shell/omarchy.bash'
+        else
+            print_warning '~/.bashrc does not source ~/.config/shell/omarchy.bash (run --only dotfiles)'
+            problems=$((problems + 1))
+        fi
+    fi
+
     print_info "Tools"
+    local tools=(git nvim fzf rg fd bat eza zoxide starship mise herdr cargo node claude)
+    is_omarchy || tools=(zsh "${tools[@]}")
     local tool
-    for tool in git zsh nvim fzf rg fd bat eza zoxide starship mise herdr cargo node claude; do
+    for tool in "${tools[@]}"; do
         if ! command_exists "$tool"; then
             print_warning "$tool is not on PATH"
             problems=$((problems + 1))

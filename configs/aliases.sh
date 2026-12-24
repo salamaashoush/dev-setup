@@ -119,7 +119,8 @@ if [[ "$OSTYPE" == darwin* ]]; then
     alias o='open'       # open with the default app
     alias copy='pbcopy'  # copy stdin to the clipboard
 else
-    alias o='xdg-open'   # open with the default app
+    # Omarchy aliases `o` to `omarchy`; keep that intact there
+    command -v omarchy >/dev/null || alias o='xdg-open'  # open with the default app
     alias copy='wl-copy' # copy stdin to the clipboard
 fi
 

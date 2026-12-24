@@ -63,14 +63,19 @@ preflight_checks() {
         fi
 
         # Update system (prompt user first — unattended upgrades can break Arch/CachyOS)
-        print_warning "System upgrade recommended before installing packages."
-        local upgrade=""
-        ask_yes_no upgrade "Run 'sudo pacman -Syu' now?" true
-        if [[ "$upgrade" == true ]]; then
-            if can_ask; then
-                sudo pacman -Syu
-            else
-                sudo pacman -Syu --noconfirm
+        # Omarchy manages full system upgrades via `omarchy update`
+        if is_omarchy; then
+            print_info "Omarchy detected — run 'omarchy update' for system upgrades"
+        else
+            print_warning "System upgrade recommended before installing packages."
+            local upgrade=""
+            ask_yes_no upgrade "Run 'sudo pacman -Syu' now?" true
+            if [[ "$upgrade" == true ]]; then
+                if can_ask; then
+                    sudo pacman -Syu
+                else
+                    sudo pacman -Syu --noconfirm
+                fi
             fi
         fi
 

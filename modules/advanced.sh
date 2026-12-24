@@ -46,8 +46,12 @@ set_default_browser() {
 setup_advanced_tools() {
     print_header "Communication & Media Tools"
 
-    # Chrome itself comes from the package lists
-    set_default_browser "chrome"
+    # Chrome itself comes from the package lists; Omarchy manages default browser via `omarchy default browser`
+    if is_omarchy; then
+        print_info "Omarchy detected — keeping browser managed by 'omarchy default browser'"
+    else
+        set_default_browser "chrome"
+    fi
 
     print_success "Communication & media tools setup complete"
 }
