@@ -83,7 +83,8 @@ rtk = "latest"
 "github:salamaashoush/ferridriver" = "latest"
 
 # Own tools
-"github:salamaashoush/sweeprs" = "latest"
+"github:salamaashoush/sweeprs" = "0.9.0"
+antigravity-cli = "latest"
 
 [settings]
 # mise holds back releases younger than 24h; these tools update the day they ship
