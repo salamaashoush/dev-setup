@@ -471,3 +471,7 @@ typeset -U precmd_functions preexec_functions chpwd_functions
 
 # Load local, machine-specific overrides (kept out of version control)
 [[ -f "$HOME/.zshrc.local" ]] && source "$HOME/.zshrc.local"
+
+# >>> pactup >>>
+[ -f "/Users/sashoush/.pactup/env" ] && . "/Users/sashoush/.pactup/env"
+# <<< pactup <<<
