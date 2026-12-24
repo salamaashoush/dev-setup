@@ -10,7 +10,7 @@ disk: 200
 
 # Size of the memory in GiB to be allocated to the virtual machine.
 # Default: 2
-memory: 16
+memory: 24
 
 # Architecture of the virtual machine (x86_64, aarch64, host).
 #
@@ -273,7 +273,9 @@ sshPort: 0
 #
 # Colima default behaviour: $HOME is mounted as writable.
 # Default: []
-mounts: null
+mounts:
+  - location: /Users/sashoush/Workspace
+    writable: true
 
 # Specify a custom disk image for the virtual machine.
 # When not specified, Colima downloads an appropriate disk image from Github at
